@@ -1,105 +1,107 @@
 ---
-title: "EDEN - ShapePlus 가이드"
+title: "ShapePlus란?"
 slug: "shapeplus"
 category: "기능 설명"
-description: "의상에 맞는 보정을 저장하고, 아바타의 몸 Mesh에 적용하는 방법을 안내합니다."
+description: "의상에 맞는 보정과 아바타에 새로운 형태를 추가하는 EDEN - ShapePlus의 기능을 소개합니다."
 order: 61
 version: "3.7.5"
+headerNote: "EDEN - ShapePlus 1.1.0 기준"
 ---
-
-EDEN - ShapePlus 1.1.0 기준
 
 ## ShapePlus는 무엇을 위한 도구인가요?
 
-**EDEN - ShapePlus**는 의상에 붙이는 Unity 컴포넌트입니다.
+<strong>EDEN - ShapePlus</strong>는 의상에 붙여서 의상을 입었을 때 피부가 옷 밖으로 나오거나 옷과 몸이 겹치는 부분을 보정할 수 있도록 하는 Unity 도구 입니다.
 
-의상을 입었을 때 피부가 옷 밖으로 나오거나 옷과 몸이 겹치는 부분을 보정합니다.
-
-**Shrink**는 몸 Mesh에 의상 전용 BlendShape를 추가하고, **Delete**는 지정한 면을 숨깁니다.
-
-보정을 제작할 때는 きせった (Kisetter)의 ShapePlus Studio를 사용합니다. 이미 보정이 저장된 의상이라면 의상을 아바타 아래에 두고 ShapePlus 컴포넌트에서 보정을 확인합니다.
-
-[ShapePlus Studio에서 보정 만들기 →](../shapeplus-studio/)
+의상에 ShapePlus를 추가하여, 아바타에 없던 <strong>BlendShape</strong>를 추가하거나, 지정한 면을 숨길 수 있습니다.
 
 ## ShapePlus는 왜 필요한가요?
 
-**MA Shape Changer**는 아바타의 몸 Mesh에 들어 있는 BlendShape를 사용합니다. 아바타에 체형 조절용 BlendShape가 있어도, 특정 의상의 소매나 목선에 맞는 보정은 없을 수 있습니다.
+### 1. 의상 전용 BlendShape를 생성할 수 있습니다.
 
-예를 들어 팔을 앞으로 뻗을 때 재킷 소매를 뚫고 피부가 나온다면, 소매 바로 안쪽의 피부만 안으로 이동시키는 보정이 필요합니다. ShapePlus에 이 보정을 저장해 재킷에 붙여 두면, 적용할 때 대상 몸 Mesh에 **재킷 전용 BlendShape**가 추가됩니다.
+의상을 제작할 때 뚫림을 방지하기 위하여, 아바타에 있는 BlendShape를 활용하여 불필요한 부분을 숨깁니다.
 
-코트 안쪽처럼 의상을 입는 동안 계속 가려지는 부위가 옷 밖으로 나온다면, ShapePlus로 해당 몸 Mesh의 면을 삭제해 보이지 않게 할 수도 있습니다.
+다만, 아바타에 이미 존재하는 BlendShape만 사용할 수 있기에, 의상에 맞는 BlendShape가 없으면 원하는 형태로 보정을 하기 어렵습니다.
 
-또한, ShapePlus는 **Modular Avatar와 연동되기에**, 재킷을 입었을 때 팔을 가리기 위한 BlendShape도 재킷을 벗을 때는 다시 보이도록 동작할 수 있습니다.
+이를 위하여 의상에 ShapePlus를 통해 BlendShape 정보를 저장하여, 의상에 맞춘 BlendShape를 아바타에 추가해 뚫림을 방지할 수 있습니다.
+
+<div class="doc-media-grid doc-media-grid-2 doc-media-comparison">
+<figure>
+  <figcaption><strong>적용 전</strong></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/outfit-blendshape-before.png" alt="적용 전" width="471" height="390" loading="lazy" />
+</figure>
+<figure>
+  <figcaption><strong>적용 후</strong><span>오른쪽 허벅지에만 수축 적용</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/outfit-blendshape-after.png" alt="적용 후 오른쪽 허벅지에만 수축 적용" width="471" height="390" loading="lazy" />
+</figure>
+</div>
+
+### 2. Modular Avatar와 연동하여 동작할 수 있습니다.
+
+ShapePlus는 <strong>Modular Avatar와 연동되기에</strong>, 각 의상 파츠에 ShapePlus를 각각 할당하여 의상의 ON/OFF에 맞춰 BlendShape를 적용할 수 있습니다.
+
+그렇기에 의상에 가려지기에 숨겨놨던 부분도 해당 의상을 Off 하면 다시 보이도록 동작할 수 있습니다.
+
+<div class="doc-media-grid doc-media-grid-2 doc-media-comparison">
+<figure>
+  <figcaption><strong>의상 ON</strong><span>의상에 맞춰 수축된 팔</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/modular-avatar-on.png" alt="의상 ON 의상에 맞춰 수축된 팔" width="471" height="231" loading="lazy" />
+</figure>
+<figure>
+  <figcaption><strong>의상 OFF</strong><span>다시 드러난 팔</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/modular-avatar-off.png" alt="의상 OFF 다시 드러난 팔" width="471" height="231" loading="lazy" />
+</figure>
+</div>
+
+### 3. BlendShape의 추가뿐만 아니라 특정 부분을 삭제할 수 있습니다.
+
+Shrink를 적용해도 해당 부위가 옷 밖으로 나온다면, ShapePlus를 Delete 모드로 전환하여 해당 면을 삭제해 보이지 않게 할 수도 있습니다.
+
+<div class="doc-media-grid doc-media-grid-2 doc-media-comparison">
+<figure>
+  <figcaption><strong>Delete 적용 전</strong><span>기본 상태</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/delete-before.png" alt="Delete 적용 전 기본 상태" width="471" height="224" loading="lazy" />
+</figure>
+<figure>
+  <figcaption><strong>Delete 적용 후</strong><span>지정한 면 삭제</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/delete-after.png" alt="Delete 적용 후 지정한 면 삭제" width="471" height="224" loading="lazy" />
+</figure>
+</div>
+
+### 4. 아바타에 없던 BlendShape를 추가할 수 있습니다.
+
+Shrink BlendShape 외에도, 기존에 존재하지 않던 표정이나 힐에 맞춘 발 모양 등 의상의 형태나 기믹에 맞춰 추가적인 BlendShape를 활용할 수 있습니다.
+
+<div class="doc-media-grid doc-media-grid-2 doc-media-comparison">
+<figure>
+  <figcaption><strong>적용 전</strong><span>기본 발 모양</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/heel-before.png" alt="적용 전 기본 발 모양" width="471" height="428" loading="lazy" />
+</figure>
+<figure>
+  <figcaption><strong>적용 후</strong><span>ShapePlus를 통해 Heel BlendShape 추가</span></figcaption>
+  <img src="{{BASE_PATH}}/media/shapeplus/final-guide/heel-after.png" alt="적용 후 ShapePlus를 통해 Heel BlendShape 추가" width="471" height="428" loading="lazy" />
+</figure>
+</div>
+
+## ShapePlus는 어떤 Unity 환경에서 사용할 수 있나요?
+
+ShapePlus는 <strong>Modular Avatar 1.16.1 이상</strong>이 설치된 Unity 프로젝트에서 사용할 수 있습니다.
+
+## ShapePlus가 포함된 의상을 쓰려면 きせった (Kisetter)도 필요한가요?
+
+ShapePlus를 사용하는 데는 きせった (Kisetter)가 필요하지 않습니다.
 
 ## ShapePlus는 어떻게 사용하나요?
 
-<div class="guide-intro">
-  <p>VRChat 아바타에서 이 가이드의 방법으로 보정이 저장된 의상을 사용하려면 <strong>VRChat SDK</strong>와 <strong>Modular Avatar</strong>도 필요합니다.</p>
-</div>
+기존 의상을 추가하던 것 처럼,  ShapePlus가 추가된 의상을 아바타 아래에 배치하면 자동으로 적용됩니다.
 
-평소처럼 Unity의 **Hierarchy**에서 ShapePlus가 추가된 의상을 아바타 아래에 배치합니다. ShapePlus가 대상 몸 Mesh를 자동으로 찾아 저장된 BlendShape를 추가하고, Scene에는 보정이 적용된 아바타가 표시됩니다.
+## ShapePlus에 BlendShape를 어떻게 추가하나요?
 
-어느 부위가 보정됐는지 확인하려면 **Scene 뷰의 Gizmos**를 켜고 의상을 선택합니다. ShapePlus가 보정하는 몸 Mesh 영역에 **녹색 윤곽선**이 나타납니다.
+きせった (Kisetter)의 <strong>ShapePlus Studio</strong>를 통해 의상에 ShapePlus를 생성하고 저장할 수 있습니다.
 
-### 아바타에 BlendShape가 자동으로 추가되지 않아요
+<a href="../shapeplus-studio/"><strong>ShapePlus Studio 사용 가이드 →</strong></a>
 
-의상을 선택하고 Inspector의 **EDEN - ShapePlus → 대상 Mesh**를 확인하세요. **대상 Mesh를 찾을 수 없습니다**가 표시되면, 저장 당시의 몸 오브젝트 이름이나 위치가 달라 자동 연결이 끊겼을 수 있습니다. Hierarchy에서 **의상과 같은 아바타 아래에 있는 원래 몸 Mesh**를 찾아 대상 Mesh 칸에 직접 끌어 넣습니다.
+## 만들어진 ShapePlus를 어떻게 공유하나요?
 
-**정점 수가 일치하지 않습니다.**
+많은 제작자분들의 창작 활동을 위해 EDEN - ShapePlus는 무료로 배포합니다.
 
-잘못된 Mesh를 연결했거나, BlendShape를 만들 때 사용한 Mesh와 현재 아바타의 Mesh가 맞지 않을 때 표시되는 메시지입니다. 이 경우에는 ShapePlus를 추가한 제작자에게 문의해 주세요.
-
-대상이 연결됐는데 Scene에 보정이 보이지 않으면 **활성화**와 **미리보기**가 모두 **On**인지 확인하세요.
-
-<figure style="margin-inline: 0;">
-  <img src="{{BASE_PATH}}/media/shapeplus/inspector.png" alt="ShapePlus Inspector의 Enable과 Preview, Shrink 보정 모드 및 대상 Body_base Mesh 항목" width="414" height="232" loading="lazy" />
-  <figcaption>기존 보정이 있는 의상 파츠의 영문 Inspector입니다. <strong>Enable</strong>은 활성화, <strong>Preview</strong>는 미리보기, <strong>Target Meshes</strong>는 대상 Mesh입니다.</figcaption>
-</figure>
-
-## 컴포넌트 설명
-
-### 버튼과 설정
-
-| 항목 | 할 수 있는 작업 |
-| --- | --- |
-| **언어** | 이 컴포넌트의 표시를 한국어·일본어·영어 중에서 고릅니다. |
-| **활성화** | 이 컴포넌트의 보정 전체를 켜거나 끕니다. 아바타 빌드에서도 이 설정을 따릅니다. |
-| **미리보기** | 보정이 반영된 편집 모드의 Scene 모습을 켜거나 끕니다. 저장한 데이터를 유지하면서 모습을 비교할 때 사용합니다. |
-| **BlendShapes** | 보정 이름별로 모드와 연결된 **대상 Mesh**를 확인합니다. |
-| **Shrink / Delete** | 해당 보정의 적용 방식을 변경합니다. Shrink로 적용하려면 저장된 BlendShape 변형 데이터가 필요합니다. |
-| **대상 Mesh** | 대상이 이동하거나 이름이 바뀌어 연결이 끊겼을 때 같은 아바타의 원래 Mesh를 다시 지정합니다. |
-| **−** | 해당 이름의 보정을 목록에서 제거합니다. 현재 효과만 잠시 빼고 비교하려면 **미리보기**를 끕니다. |
-
-### Shrink와 Delete 모드 차이
-
-<figure style="margin-inline: 0;">
-  <img src="{{BASE_PATH}}/media/shapeplus/correction-modes.png" alt="Shrink는 몸 표면을 안쪽으로 이동하고 Delete는 선택한 몸 Mesh 영역의 면을 숨깁니다." width="940" height="442" loading="lazy" />
-  <figcaption>피부가 보여야 하는 경계에서는 Shrink부터 시작하고, 의상에 계속 가려지는 영역은 Delete로 정리할 수 있습니다.</figcaption>
-</figure>
-
-| 모드 | 어떤 변화가 생기나요? | 사용 예 |
-| --- | --- | --- |
-| **Shrink** | 저장된 변형을 BlendShape로 적용해 몸 Mesh의 표면을 안쪽으로 이동합니다. | 반소매 끝이나 옆트임처럼 자세에 따라 피부가 보여야 하는 자리 |
-| **Delete** | 지정한 몸 Mesh의 면을 가립니다. 해당 의상에서 피부가 보여야 할 부분까지 지정하면 구멍처럼 보일 수 있습니다. | 움직여도 두꺼운 코트 안쪽에 덮이는 몸통 |
-
-### 의상 보정이나 대상 Mesh를 찾지 못했을 때
-
-의상에서 ShapePlus 컴포넌트가 보이지 않으면, **의상 Root**와 보정이 저장된 개별 의상 파츠의 Inspector를 확인합니다. **Mesh별 저장**을 사용했다면 보정이 파츠에 붙어 있습니다.
-
-‘**대상 Mesh를 찾을 수 없습니다**’가 나오면 의상과 몸 Mesh가 Hierarchy에서 같은 아바타 아래에 있는지 확인합니다. 이름이나 위치가 바뀌었다면 Inspector의 **대상 Mesh 필드**에 원래 보정을 만든 몸 Mesh를 다시 지정합니다.
-
-‘**정점 수가 일치하지 않습니다**’가 나오면 보정을 만들 때 사용한 Mesh를 다시 연결합니다. 몸 Mesh를 교체했거나 **정점 순서**가 바뀌었다면 ShapePlus Studio에서 새 Mesh용 보정을 만듭니다. 같은 정점 수의 Mesh라도 정점 순서가 다르면 보정 위치가 달라질 수 있습니다.
-
-| 증상 | 확인할 항목 |
-| --- | --- |
-| 컴포넌트는 있지만 미리보기를 켤 수 없어요. | 호환되는 NDMF가 설치되어 있고 컴포넌트의 **활성화**가 **On**인지 확인합니다. |
-| **저장된 BlendShape가 없습니다**가 보여요. | 비어 있는 컴포넌트입니다. Studio의 **의상에 저장** 또는 **Mesh별 저장**으로 실제 보정을 추가합니다. Mask Filter로 저장했으면 의상의 MA 컴포넌트에서 결과를 확인합니다. |
-| Delete를 켜니 소매 끝 피부가 구멍처럼 보여요. | Studio의 **원복 브러시**로 해당 면을 복원하고 저장하거나, 피부가 보여야 할 경계를 Shrink로 다시 보정합니다. |
-
-[보정을 새로 만들거나 다시 편집하기 →](../shapeplus-studio/)
-
-## EDEN - ShapePlus는 어디에서 받나요?
-
-의상 제작자는 EDEN - ShapePlus를 **의상 패키지에 포함해 배포**할 수 있습니다. 함께 제공된 파일은 의상과 함께 Unity 프로젝트에 가져오면 됩니다.
-
-별도로 설치해야 한다면 [BOOTH의 Kisetter 상품 페이지](https://booth.pm/ko/items/7721082) 하단에서 EDEN - ShapePlus를 **무료로 다운로드**할 수 있습니다.
+EDEN - ShapePlus를 <strong>의상 패키지에 포함해 배포하거나, </strong> <a href="https://booth.pm/ja/items/7721082">BOOTH의 Kisetter 상품 페이지</a>의 상품 옵션 목록 맨 아래에서 <strong>EDEN Shape Plus</strong>를 무료로 다운로드할 수 있습니다.

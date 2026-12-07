@@ -12,6 +12,7 @@ export type DocMeta = {
   description: string;
   order: number;
   version?: string;
+  headerNote?: string;
   parent?: string;
 };
 export type Doc = DocMeta & {
@@ -67,6 +68,7 @@ function parseFrontmatter(source: string): { meta: DocMeta; markdown: string } {
       description: values.description.replaceAll("{{VERSION}}", VERSION),
       order: Number(values.order),
       version: values.version,
+      headerNote: values.headerNote,
       parent: values.parent,
     },
     markdown: match[2].trim(),

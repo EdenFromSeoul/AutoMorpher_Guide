@@ -284,6 +284,11 @@ kbd { border: 1px solid var(--line); background: var(--surface-soft); border-rad
   text-decoration: line-through;
 }
 .doc-content h2 { margin: 58px 0 18px; padding-top: 8px; font-size: 28px; line-height: 1.3; letter-spacing: -.035em; }
+.doc-content:is([data-doc-slug="shapeplus"], [data-doc-slug="shapeplus-usage"], [data-doc-slug="shapeplus-faq"]) > h2:not(:first-of-type) {
+  margin-block-start: 32px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+}
 .doc-content h3 { margin: 36px 0 12px; font-size: 20px; line-height: 1.4; letter-spacing: -.025em; }
 .doc-content[data-doc-slug="presets"] h3:is([id="불러와-적용하기"], [id="読み込んで適用する"], [id="load-and-apply"]) { font-size: 24px; }
 .doc-content h4 { margin: 28px 0 10px; font-size: 16px; }
@@ -308,6 +313,30 @@ kbd { border: 1px solid var(--line); background: var(--surface-soft); border-rad
 .doc-media-grid figcaption { margin: 0 0 9px; color: var(--ink); font-size: 12px; font-weight: 750; }
 .doc-content .doc-media-grid img { width: 100%; height: auto; max-height: none; margin: 0; border-radius: 9px; object-fit: contain; }
 .doc-content .doc-media-grid figure img + img { margin-top: 10px; }
+.doc-content:is([data-doc-slug="shapeplus-usage"], [data-doc-slug="shapeplus-faq"]) :is(ul, ol) { padding-inline-start: 1.5em; }
+.doc-content:is([data-doc-slug="shapeplus-usage"], [data-doc-slug="shapeplus-faq"]) :is(ul, ol) > li::marker { color: var(--ink); }
+.doc-content:is([data-doc-slug="shapeplus-usage"], [data-doc-slug="shapeplus-faq"]) ul > li { margin-block: 3px; }
+.doc-content[data-doc-slug="shapeplus-usage"] > ol > li > p + p { margin-inline-start: -1.5em; }
+.doc-content[data-doc-slug="shapeplus-usage"] td > ul { margin-block: 4px 0; }
+.doc-media-grid .doc-figure-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 0 0; }
+.doc-figure-legend span { display: inline-flex; align-items: baseline; gap: 5px; }
+.doc-content .doc-figure-legend strong {
+  flex: none; display: inline-grid; place-items: center; width: 19px; height: 19px;
+  border: 2px solid var(--blue-600); border-radius: 50%; background: #fff; color: #111827; line-height: 1;
+}
+.doc-mode-comparison figure {
+  display: grid; grid-template-columns: minmax(58px, 17fr) minmax(0, 79fr); align-items: center;
+  gap: clamp(8px, 2vw, 20px); padding: clamp(8px, 1.4vw, 14px);
+}
+.doc-mode-comparison figcaption {
+  margin: 0; text-align: center; font-size: clamp(1rem, 3.1vw, 2.125rem); line-height: 1.2;
+}
+.doc-mode-comparison .doc-mode-shrink { border-color: var(--blue-200); background: var(--blue-50); }
+.doc-mode-shrink figcaption { color: var(--blue-700); }
+.doc-media-comparison > figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 9px; }
+.doc-media-comparison figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; }
+.doc-media-comparison figcaption strong { flex: none; }
+.doc-media-comparison figcaption span { min-width: 0; color: var(--blue-700); font-weight: 500; text-align: right; overflow-wrap: anywhere; }
 .doc-content video { display: block; width: 100%; height: auto; object-fit: contain; margin: 22px 0; border: 1px solid var(--line); border-radius: 14px; background: #05090f; box-shadow: var(--small-shadow); }
 .youtube-embed { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 22px 0; border: 1px solid var(--line); border-radius: 14px; background: #05090f; box-shadow: var(--small-shadow); }
 .doc-content #preset-video { margin-top: 46px; }

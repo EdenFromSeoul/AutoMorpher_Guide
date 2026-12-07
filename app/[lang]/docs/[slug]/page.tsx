@@ -107,8 +107,14 @@ export default async function DocPage({ params }: { params: Promise<{ lang: stri
             )}
             <span>{doc.category}</span>
             <h1>{doc.title}</h1>
-            <p>{doc.description}</p>
-            <small>きせった (Kisetter) {doc.version ?? VERSION} {ui.basedOn}</small>
+            {doc.headerNote ? (
+              <small>{doc.headerNote}</small>
+            ) : (
+              <>
+                <p>{doc.description}</p>
+                <small>きせった (Kisetter) {doc.version ?? VERSION} {ui.basedOn}</small>
+              </>
+            )}
           </header>
           <div className="doc-content" data-doc-slug={slug} dangerouslySetInnerHTML={{ __html: doc.html }} />
           <nav className="doc-pagination" aria-label={ui.pagination}>
