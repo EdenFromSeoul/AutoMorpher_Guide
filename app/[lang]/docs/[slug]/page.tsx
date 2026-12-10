@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "./shapeplus-studio.css";
 import { notFound } from "next/navigation";
 import { ArticleEnhancements } from "@/components/ArticleEnhancements";
 import { DocSidebar } from "@/components/DocSidebar";
@@ -101,7 +102,7 @@ export default async function DocPage({ params }: { params: Promise<{ lang: stri
       <div className="docs-layout">
         <aside className="sidebar-column"><DocSidebar docs={docs} lang={lang} activeSlug={slug} /></aside>
         <article className="doc-article">
-          <header className="doc-header">
+          {doc.layout !== "figma-studio" && <header className="doc-header">
             {parent && (
               <a className="doc-parent-link" href={`${BASE_PATH}/${lang}/docs/${parent.slug}/`}>← {parent.title}</a>
             )}
@@ -115,8 +116,8 @@ export default async function DocPage({ params }: { params: Promise<{ lang: stri
                 <small>きせった (Kisetter) {doc.version ?? VERSION} {ui.basedOn}</small>
               </>
             )}
-          </header>
-          <div className="doc-content" data-doc-slug={slug} dangerouslySetInnerHTML={{ __html: doc.html }} />
+          </header>}
+          <div className="doc-content" data-doc-slug={slug} data-doc-layout={doc.layout} dangerouslySetInnerHTML={{ __html: doc.html }} />
           <nav className="doc-pagination" aria-label={ui.pagination}>
             {previous ? (
               <a href={`${BASE_PATH}/${lang}/docs/${previous.slug}/`}><small>{ui.previous}</small><strong>← {previous.title}</strong></a>

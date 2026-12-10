@@ -14,6 +14,7 @@ export type DocMeta = {
   version?: string;
   headerNote?: string;
   parent?: string;
+  layout?: string;
 };
 export type Doc = DocMeta & {
   markdown: string;
@@ -70,6 +71,7 @@ function parseFrontmatter(source: string): { meta: DocMeta; markdown: string } {
       version: values.version,
       headerNote: values.headerNote,
       parent: values.parent,
+      layout: values.layout,
     },
     markdown: match[2].trim(),
   };
@@ -168,6 +170,38 @@ function renderMarkdown(markdown: string): { html: string; toc: TocItem[] } {
   return { html, toc };
 }
 
+function readFigmaStudio(markup: string): { html: string; toc: TocItem[] } {
+  const html = markup.replaceAll("{{BASE_PATH}}", BASE_PATH).replaceAll("{{VERSION}}", VERSION);
+  const headings = Array.from(html.matchAll(/<h([234])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g), ([, depth, id, label]) => ({
+    depth: Number(depth),
+    id,
+    text: stripFigmaText(label),
+  }));
+  const toc: TocItem[] = [];
+  for (let index = 0; index < headings.length; index++) {
+    const heading = headings[index];
+    const next = headings[index + 1];
+    if (/^\d+\.$/.test(heading.text) && next?.depth === heading.depth && !/^\d+\.$/.test(next.text)) {
+      toc.push({ ...next, text: `${heading.text} ${next.text}` });
+      index++;
+    } else {
+      toc.push(heading);
+    }
+  }
+  return { html, toc };
+}
+
+function stripFigmaText(html: string) {
+  const characters: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", "#160": " " };
+  return html
+    .replace(/<\/?(?:div|p|h[1-4]|li|ul|ol|br)\b[^>]*>/g, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(amp|lt|gt|quot|#39|#160);/g, (full, name: string) => characters[name] ?? full)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+
 function readDocsFromDirectory(directory: string): Doc[] {
   return fs
     .readdirSync(directory)
@@ -175,13 +209,13 @@ function readDocsFromDirectory(directory: string): Doc[] {
     .map((file) => {
       const source = fs.readFileSync(path.join(directory, file), "utf8");
       const { meta, markdown } = parseFrontmatter(source);
-      const { html, toc } = renderMarkdown(markdown);
+      const { html, toc } = meta.layout === "figma-studio" ? readFigmaStudio(markdown) : renderMarkdown(markdown);
       return {
         ...meta,
         markdown,
         html,
         toc,
-        plainText: stripMarkdown(markdown.replace(/^#{1,6}\s+/gm, "")),
+        plainText: meta.layout === "figma-studio" ? stripFigmaText(html) : stripMarkdown(markdown.replace(/^#{1,6}\s+/gm, "")),
       };
     });
 }
